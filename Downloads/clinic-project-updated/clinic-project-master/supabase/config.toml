@@ -1,0 +1,14 @@
+project_id = "grdtvrsrixgnlioxagky"
+
+# Multi-clinic auth: stamps the session's currently-selected clinic
+# (auth.users.raw_app_meta_data->>'active_clinic_id', set server-side only via
+# the service role in src/server/clinic-auth.ts) into the JWT as the
+# `active_clinic_id` claim, which every clinical-table RLS policy checks via
+# public.is_active_clinic(). See supabase/migrations/20260817090000_multi_clinic_auth.sql.
+#
+# This block covers local dev (`supabase start`). For a hosted project, also
+# enable Authentication → Hooks → Custom Access Token in the Supabase
+# dashboard and point it at the same public.custom_access_token_hook function.
+[auth.hook.custom_access_token]
+enabled = true
+uri = "pg-functions://postgres/public/custom_access_token_hook"
